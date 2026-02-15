@@ -1,0 +1,61 @@
+{
+    "name": "nova-carnivore/bolt12-php",
+    "description": "Modern PHP 8.3+ BOLT 12 Lightning Network offer/invoice encoder/decoder with BIP-340 Schnorr signatures",
+    "type": "library",
+    "license": "MIT",
+    "keywords": [
+        "bitcoin",
+        "lightning",
+        "lightning-network",
+        "bolt12",
+        "offer",
+        "invoice",
+        "schnorr",
+        "bip340",
+        "lno",
+        "lnr",
+        "lni"
+    ],
+    "authors": [
+        {
+            "name": "Nova Carnivore",
+            "email": "nova@novacarnivore.com"
+        }
+    ],
+    "require": {
+        "php": "^8.3",
+        "ext-gmp": "*",
+        "paragonie/ecc": "^2.0"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^11.0",
+        "phpstan/phpstan": "^2.0",
+        "friendsofphp/php-cs-fixer": "^3.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Nova\\Bitcoin\\Bolt12\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Nova\\Bitcoin\\Bolt12\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "phpunit",
+        "analyse": "phpstan analyse",
+        "cs-check": "php-cs-fixer fix --dry-run --diff",
+        "cs-fix": "php-cs-fixer fix",
+        "ci": [
+            "@test",
+            "@analyse",
+            "@cs-check"
+        ]
+    },
+    "config": {
+        "sort-packages": true
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}
